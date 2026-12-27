@@ -19,7 +19,8 @@ def get_git_version_in_path(path):
     """
     Fetch the last known version of the git repository given as an argument
     """
-    if not path or not os.path.isdir(os.path.join(path,".git")):
+    git_dir = os.path.join(path, ".git") if path else ""
+    if not path or not (os.path.isdir(git_dir) or os.path.isfile(git_dir)):
         print("This does not appear to be a Git repository.", file=sys.stderr)
         return
 

@@ -197,7 +197,7 @@ def convert_all(infiles, outdir, base='', version='', haproxy_version=''):
 
         print("Exporting to %s..." % outfile, file=sys.stderr)
         template = pctxt.templates.get_template('template.html')
-        with open(outfile,'w') as fd:
+        with open(outfile,'w', encoding='utf-8') as fd:
             print(template.render(**data), file=fd)
 
 
@@ -213,7 +213,7 @@ def convert(pctxt, infile, outfile, base='', version='', haproxy_version=''):
     # store everything as a list of string
     # after replacing tabulation characters
     # with 8 spaces
-    with open(infile) as fd:
+    with open(infile, encoding='utf-8') as fd:
         data = [line.replace("\t", " "*8).rstrip() for line in fd.readlines()]
 
     parsers = init_parsers(pctxt)
