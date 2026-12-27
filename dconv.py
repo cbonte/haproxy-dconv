@@ -16,6 +16,7 @@
 # limitations under the License.
 
 import os
+import sys
 from optparse import OptionParser
 
 from parser import converter, git_parser
@@ -54,6 +55,7 @@ def main():
     option.output_directory = os.path.abspath(option.output_directory)
     if option.git_directory:
         option.git_directory = os.path.abspath(option.git_directory)
+    files = [os.path.abspath(path) for path in files]
 
     os.chdir(os.path.dirname(__file__))
     # check the haproxy-dconv repository version
